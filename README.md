@@ -1,53 +1,39 @@
-# RMK 
+# rmk-banime40
 
-RMK is a feature-rich and easy-to-use keyboard firmware.
+My RMK firmware port for the [Banime40](https://github.com/ChrisChrisLoLo/banime40/) keyboard.
 
-## Use the template
+This firmware targets the wired 4×10 Banime40 with an RP2040 Pro Micro
+controller that follows QMK's `rp2040_ce` pinout. It's built with
+[RMK](https://rmk.rs) and the [Embassy](https://embassy.dev) async embedded Rust
+ecosystem.
 
-1. Install [probe-rs](https://github.com/probe-rs/probe-rs)
+It supports live keymap editing in [Vial](https://get.vial.today/). The default
+keymap in [`keyboard.toml`](keyboard.toml) adapts a Corne layout with home-row
+modifiers and thumb layer-taps.
 
-   ```shell
-   # Linux/macOS
-   curl --proto '=https' --tlsv1.2 -LsSf https://github.com/probe-rs/probe-rs/releases/latest/download/probe-rs-tools-installer.sh | sh
+## Building
 
-   # Windows
-   irm https://github.com/probe-rs/probe-rs/releases/latest/download/probe-rs-tools-installer.ps1 | iex
-   ```
+From the project directory, enter the Nix dev shell and build the firmware.
 
-2. Build the firmware
+```sh
+nix develop
+cargo make uf2
+```
 
-   ```shell
-   cargo build --release
-   ```
+The task builds the release firmware and writes `rmk-banime40.uf2` in the
+project directory.
 
-3. Flash using debug probe
+## Flashing
 
-   If you have a debug probe connected to your rp2040 board, flashing is quite simple: run the following command to automatically compile and flash RMK firmware to the board:
+Put the controller into BOOTSEL mode. If this RMK firmware is already installed,
+you can hold the top-left key while connecting USB instead.
 
-   ```shell
-   cargo run --release
-   ```
+Copy `rmk-banime40.uf2` to the `RPI-RP2` drive.
 
-4. (Optional) Flash using USB
+To change the keymap after flashing, open Vial. When prompted to unlock the
+keyboard, hold the top-left and top-right keys.
 
-   If you don't have a debug probe, you can use `elf2uf2-rs` to flash your rp2040 firmware via USB. There are several additional steps you have to do:
+## License
 
-   1. Install `elf2uf2-rs`: `cargo install elf2uf2-rs`
-   2. Update `.cargo/config.toml`, use `elf2uf2` as the flashing tool
-      ```diff
-      - runner = "probe-rs run --chip RP2040"
-      + runner = "elf2uf2-rs -d"
-      ```
-   3. Connect your rp2040 board holding the BOOTSEL key, ensure that rp's USB drive appears
-   4. Flash
-      ```shell
-      cargo run --release
-      ```
-      Then, you will see logs like if everything goes right:
-      ```shell
-      Finished release [optimized + debuginfo] target(s) in 0.21s
-      Running `elf2uf2-rs -d 'target\thumbv6m-none-eabi\release\rmk-rp2040'`
-      Found pico uf2 disk G:\
-      Transfering program to pico
-      173.00 KB / 173.00 KB [=======================] 100.00 % 193.64 KB/s  
-      ```
+Licensed under either of [Apache License 2.0](LICENSE-APACHE) or
+[MIT](LICENSE-MIT) at your option.
