@@ -1,0 +1,4 @@
+# Build against the local RMK checkout.
+
+# [patch.crates-io]
+# rmk = { path = "rmk/rmk" }
