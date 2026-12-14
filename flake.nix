@@ -1,7 +1,7 @@
 # Portions copyright (c) 2026 atvari GmbH
 # based on https://github.com/atvari-eu/rmk-zsa-planck-ez/blob/main/flake.nix
 {
-  description = "RMK firmware for the Banime40";
+  description = "RMK firmwares";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
